@@ -43,19 +43,37 @@ export function SiteFooter() {
           </div>
 
           <div className="footer-col">
+            <h4>Popular Routes</h4>
+            <ul>
+              <li>
+                <Link href="/routes/manila-to-baguio">Manila → Baguio</Link>
+              </li>
+              <li>
+                <Link href="/routes/manila-to-batangas">Manila → Batangas</Link>
+              </li>
+              <li>
+                <Link href="/routes/alabang-to-tagaytay">Alabang → Tagaytay</Link>
+              </li>
+              <li>
+                <Link href="/routes/cebu-to-mactan">Cebu → Mactan</Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
             <h4>Networks</h4>
             <ul>
               <li>
-                <a href="#corridors">Autosweep (SMC)</a>
+                <Link href="/#corridors">Autosweep (SMC)</Link>
               </li>
               <li>
-                <a href="#corridors">Easytrip (MPTC)</a>
+                <Link href="/#corridors">Easytrip (MPTC)</Link>
               </li>
               <li>
-                <a href="#corridors">CCLEX (Cebu)</a>
+                <Link href="/#corridors">CCLEX (Cebu)</Link>
               </li>
               <li>
-                <Link href="/app?tab=boards">2026 TRB Reference</Link>
+                <Link href="/#faq">2026 TRB FAQ</Link>
               </li>
             </ul>
           </div>
@@ -73,7 +91,7 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a href="#waitlist">Sponsor &amp; Roadmap</a>
+                <Link href="/#waitlist">Sponsor &amp; Roadmap</Link>
               </li>
               <li>
                 <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>

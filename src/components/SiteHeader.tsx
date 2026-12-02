@@ -108,13 +108,13 @@ export function SiteHeader() {
     <>
       <header className="site-header">
         <div className="wrap header-inner">
-          <a href="#top" className="brand-link" aria-label="LakbayPass home">
+          <Link href="/" className="brand-link" aria-label="LakbayPass home">
             <LakbayWordmark />
-          </a>
+          </Link>
 
           <nav className="nav" aria-label="Main">
-            <a href="#features">Features</a>
-            <a href="#corridors">Corridors</a>
+            <Link href="/#features">Features</Link>
+            <Link href="/#corridors">Corridors</Link>
             <Link href="/app">Web App</Link>
             <a
               href={BUY_ME_A_COFFEE_URL}

@@ -1,0 +1,37 @@
+# LakbayPass — Complete Philippine Expressway Reference (2026 TRB Matrices)
+
+LakbayPass (`https://lakbaypass.vercel.app`) is a free browser-based toll planner and trip budgeter for motorists in the Philippines. All fare lookups run client-side without requiring logins or API keys.
+
+## Vehicle Classification (TRB Standard)
+- **Class 1:** Standard cars, sedans, SUVs, passenger vans, jeepneys, and 400cc+ expressway-legal motorcycles.
+- **Class 2:** Buses and 2-axle light commercial trucks (height > 7 ft).
+- **Class 3:** Heavy 3+ axle trucks and trailers.
+
+## RFID Operator Mapping
+- **Easytrip (MPTC):** NLEX, SCTEX, CALAX, CAVITEX, NLEX Connector
+- **Autosweep (SMC):** Skyway 1–2, Skyway Stage 3, SLEX, TPLEX, STAR Tollway, NAIAX, MCX
+- **CCLEX:** Cebu–Cordova Link Expressway
+
+> Note on Mixed Corridors: Unless enrolled in the unified One RFID interoperability program, mixed routes (such as NLEX → SCTEX → TPLEX or SLEX → CALAX) deduct separately from Easytrip and Autosweep wallets.
+
+## Verified 2026 Corridor Fares (One-Way)
+1. **Manila (Balintawak) → Baguio (Rosario, La Union)** (`NLEX + SCTEX + TPLEX`, 222.4 km)
+   - Class 1: ₱981 (`Easytrip ₱670` · `Autosweep ₱311`)
+   - Class 2: ₱2,337 (`Easytrip ₱1,559` · `Autosweep ₱778`)
+   - Class 3: ₱2,941 (`Easytrip ₱1,871` · `Autosweep ₱1,070`)
+   - Guide: https://lakbaypass.vercel.app/routes/manila-to-baguio
+2. **Manila (Buendia) → Batangas City Port** (`Skyway + SLEX + STAR`, ~102 km)
+   - Class 1: ₱459 (`Autosweep ₱459`)
+   - Guide: https://lakbaypass.vercel.app/routes/manila-to-batangas
+3. **Alabang → Tagaytay (Silang Aguinaldo)** (`SLEX + CALAX`, 28.3 km)
+   - Class 1: ₱145 (`Autosweep ₱64` · `Easytrip ₱81`)
+   - Class 2: ₱291 (`Autosweep ₱128` · `Easytrip ₱163`)
+   - Guide: https://lakbaypass.vercel.app/routes/alabang-to-tagaytay
+4. **Cebu → Mactan (Cordova)** (`CCLEX`)
+   - Guide: https://lakbaypass.vercel.app/routes/cebu-to-mactan
+
+## Web App Capabilities (`/app`)
+- Interactive Philippine Leaflet map locked to Philippine bounds (`[4.5, 116.5]` to `[21.3, 127.0]`) with 98 clickable toll plaza markers.
+- Multi-expressway Dijkstra corridor stitching across interchanges.
+- Full 2026 TRB origin-to-destination Toll Boards across all 13 expressways.
+- Ambagan Calculator combining one-way or ×2 round-trip tolls with fuel consumption (`km/L`, `₱/L`) and per-rider splitting.

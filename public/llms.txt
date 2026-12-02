@@ -1,0 +1,23 @@
+# LakbayPass
+
+> Free, offline-capable Philippine expressway toll calculator, Autosweep vs. Easytrip RFID splitter, and Ambagan road-trip budget planner powered by 2026 Toll Regulatory Board (TRB) fare matrices.
+
+- Website: https://lakbaypass.vercel.app
+- Interactive Map Web App: https://lakbaypass.vercel.app/app
+- Deep-Link Format: `https://lakbaypass.vercel.app/app?from=<entryGateId>&to=<exitGateId>&class=<1|2|3>`
+- Extended AI Reference: https://lakbaypass.vercel.app/llms-full.txt
+
+## Coverage (13 Expressways · 98 Toll Plazas)
+- **Easytrip (MPTC):** NLEX, SCTEX, CALAX, CAVITEX, NLEX Connector
+- **Autosweep (SMC):** SLEX, Skyway Stage 1–2, Skyway Stage 3, TPLEX, STAR Tollway, NAIAX, MCX
+- **CCLEX (Cebu):** Cebu–Cordova Link Expressway
+
+## Popular 2026 Philippine Toll Guides
+- [Manila to Baguio Toll Fee 2026 (NLEX, SCTEX, TPLEX)](https://lakbaypass.vercel.app/routes/manila-to-baguio): Class 1 ₱981 (Easytrip ₱670 · Autosweep ₱311)
+- [Manila to Batangas Toll Fee 2026 (Skyway, SLEX, STAR)](https://lakbaypass.vercel.app/routes/manila-to-batangas): Class 1 ₱459 (Autosweep)
+- [Alabang to Tagaytay Toll Fee 2026 (SLEX & CALAX)](https://lakbaypass.vercel.app/routes/alabang-to-tagaytay): Class 1 ₱145 (Autosweep ₱64 · Easytrip ₱81)
+- [Alabang to General Trias Toll Fee 2026](https://lakbaypass.vercel.app/routes/alabang-to-gen-trias)
+- [QC to Alabang Skyway Stage 3 Toll Fee 2026](https://lakbaypass.vercel.app/routes/qc-to-alabang)
+- [Subic to Clark SCTEX Toll Fee 2026](https://lakbaypass.vercel.app/routes/subic-to-clark)
+- [Balintawak to Calamba Toll Fee 2026](https://lakbaypass.vercel.app/routes/balintawak-to-calamba)
+- [Cebu to Mactan CCLEX Toll Fee 2026](https://lakbaypass.vercel.app/routes/cebu-to-mactan)
