@@ -1,0 +1,685 @@
+.webapp-shell {
+  min-height: 100dvh;
+  background: #fafafa;
+  color: #111111;
+  font-family: var(--font-jakarta), system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Exact Landing-Matched 64px Sticky Frosted Header */
+.webapp-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--header, 64px);
+  background: rgb(250 250 250 / 0.97);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid rgb(0 0 0 / 0.04);
+}
+
+.webapp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #111111;
+  justify-self: start;
+  flex-shrink: 0;
+}
+
+.webapp-brand-title {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #111111;
+}
+
+.webapp-tabs {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: 28px;
+}
+
+.webapp-tab {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: #6b6b6b;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 8px 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 180ms cubic-bezier(0.2, 0, 0.1, 1);
+  white-space: nowrap;
+}
+
+.webapp-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: #111111;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms cubic-bezier(0.2, 0, 0.1, 1);
+}
+
+.webapp-tab:hover {
+  color: #111111;
+}
+
+.webapp-tab:hover::after,
+.webapp-tab[aria-selected='true']::after {
+  transform: scaleX(1);
+}
+
+.webapp-tab[aria-selected='true'] {
+  color: #111111;
+  font-weight: 600;
+}
+
+.webapp-right {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.bmc-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #fafafa;
+  border: 1px solid #b8b8b8;
+  color: #111111;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 180ms cubic-bezier(0.2, 0, 0.1, 1), border-color 180ms cubic-bezier(0.2, 0, 0.1, 1), transform 180ms cubic-bezier(0.2, 0, 0.1, 1);
+}
+
+.bmc-pill:hover {
+  background: #f2f2f2;
+  border-color: #111111;
+  transform: translateY(-1px);
+}
+
+.mascot-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1.5px solid #e2e2e2;
+  padding: 0;
+  background: #ffffff;
+  cursor: pointer;
+  overflow: visible;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mascot-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #168052;
+  border: 2px solid #fafafa;
+}
+
+/* Map & Fare Workspace (Desktop Split Pane with Seamless White Blend) */
+.map-workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  height: calc(100dvh - 64px);
+  overflow: hidden;
+  position: relative;
+}
+
+.map-rail {
+  background: #fafafa;
+  overflow-y: auto;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.map-canvas-wrap {
+  position: relative;
+  height: 100%;
+  min-height: 420px;
+  background: #fafafa;
+  isolation: isolate;
+  z-index: 1;
+}
+
+.map-canvas-wrap .leaflet-container {
+  background: #fafafa;
+}
+
+.map-blend-left {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  z-index: 450;
+  background: linear-gradient(
+    to right,
+    #fafafa 0%,
+    rgb(250 250 250 / 0.72) 42%,
+    rgb(250 250 250 / 0) 100%
+  );
+  pointer-events: none;
+}
+
+.map-blend-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  z-index: 450;
+  background: linear-gradient(
+    to bottom,
+    #fafafa 0%,
+    rgb(250 250 250 / 0.65) 45%,
+    rgb(250 250 250 / 0) 100%
+  );
+  pointer-events: none;
+}
+
+.mobile-view-switch {
+  display: none;
+}
+
+.webapp-bottom-nav {
+  display: none;
+}
+
+/* Shared Swiss Editorial Subview Utilities */
+.ed-head {
+  margin-bottom: 4px;
+}
+
+.ed-title {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: #111111;
+}
+
+.ed-title em {
+  font-style: normal;
+  color: #6b6b6b;
+}
+
+.ed-card {
+  background: #f2f2f2;
+  border-radius: 20px;
+  padding: clamp(18px, 2.5vw, 24px);
+}
+
+.ed-row {
+  border: 0;
+  border-bottom: 1px solid #e2e2e2;
+  background: transparent;
+  padding: 12px 6px;
+  transition: background-color 150ms ease;
+}
+
+.ed-row:hover {
+  background: #f2f2f2;
+}
+
+/* Leaflet Custom Floating Expense Pointers */
+.lp-pin {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -100%);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.lp-pin.active-stub {
+  transform: translate(-50%, -100%) scale(1.07);
+  z-index: 999;
+}
+
+.lp-card {
+  background: #ffffff;
+  border: 1.5px solid #e2e2e2;
+  border-radius: 12px;
+  min-width: 108px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  text-align: left;
+  padding: 6px 9px;
+  white-space: nowrap;
+  font-family: var(--font-jakarta), sans-serif;
+}
+
+.lp-pin.active-stub .lp-card {
+  border: 2px solid #0a0a0a;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.lp-card.exit-card {
+  background: #0a0a0a;
+  border-color: #0a0a0a;
+  color: #f5f5f5;
+}
+
+.lp-pill {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  margin-bottom: 3px;
+}
+
+.lp-pill.autosweep {
+  background: #ebf5fc;
+  color: #1677b8;
+}
+
+.lp-pill.easytrip {
+  background: #e8f6ef;
+  color: #168052;
+}
+
+.lp-pill.cclex {
+  background: #f3eefe;
+  color: #6d28d9;
+}
+
+.lp-pill.entry {
+  background: #0a0a0a;
+  color: #f5f5f5;
+}
+
+.lp-pill.exit {
+  background: rgba(255, 255, 255, 0.16);
+  color: #f5f5f5;
+}
+
+.lp-fare {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111111;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.lp-card.exit-card .lp-fare {
+  color: #f5f5f5;
+}
+
+.lp-meta {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: #6b6b6b;
+  font-variant-numeric: tabular-nums;
+  margin-top: 1px;
+}
+
+.lp-card.exit-card .lp-meta {
+  color: #a3a3a3;
+}
+
+.lp-stem {
+  width: 2px;
+  height: 7px;
+  background: #0a0a0a;
+}
+
+.lp-vehicle-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2.5px solid #ffffff;
+  background: #0a0a0a;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  margin-top: -1px;
+}
+
+.lp-vehicle-badge.autosweep {
+  background: #1677b8;
+}
+
+.lp-vehicle-badge.easytrip {
+  background: #168052;
+}
+
+.lp-vehicle-badge.cclex {
+  background: #6d28d9;
+}
+
+.lp-vehicle-badge.entry,
+.lp-vehicle-badge.exit {
+  background: #0a0a0a;
+}
+
+.lp-pin.active-stub .lp-vehicle-badge {
+  box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.22), 0 4px 12px rgba(0, 0, 0, 0.26);
+}
+
+/* Sub-views Container */
+.subview-container {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 36px) clamp(16px, 3vw, 32px) 56px;
+}
+
+/* Mobile Responsive Web App */
+@media (max-width: 960px) {
+  .webapp-header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .webapp-tabs {
+    display: none;
+  }
+
+  .bmc-pill {
+    width: 36px;
+    padding: 0;
+  }
+
+  .bmc-pill-label {
+    display: none;
+  }
+
+  .map-workspace {
+    flex: none;
+    display: block;
+    height: calc(100dvh - 64px - 60px);
+    overflow: hidden;
+  }
+
+  .map-rail {
+    height: 100%;
+    padding: 14px 16px 76px;
+  }
+
+  .map-canvas-wrap {
+    height: 100%;
+    min-height: 100%;
+  }
+
+  .map-blend-left {
+    display: none;
+  }
+
+  .map-workspace[data-mobile-view='map'] .map-rail {
+    display: none;
+  }
+
+  .map-workspace[data-mobile-view='sheet'] .map-canvas-wrap {
+    display: none;
+  }
+
+  .mobile-view-switch {
+    display: inline-flex;
+    position: fixed;
+    left: 50%;
+    bottom: 72px;
+    transform: translateX(-50%);
+    z-index: 35;
+    background: #0a0a0a;
+    padding: 4px;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    gap: 2px;
+  }
+
+  .mobile-view-btn {
+    border: 0;
+    background: transparent;
+    color: #a3a3a3;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .mobile-view-btn[aria-pressed='true'] {
+    background: #f5f5f5;
+    color: #0a0a0a;
+  }
+
+  .webapp-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: sticky;
+    bottom: 0;
+    z-index: 40;
+    height: 60px;
+    background: rgb(250 250 250 / 0.97);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid #e2e2e2;
+  }
+
+  .webapp-bottom-btn {
+    border: 0;
+    background: transparent;
+    color: #6b6b6b;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+  }
+
+  .webapp-bottom-btn[aria-selected='true'] {
+    color: #111111;
+  }
+
+  .subview-container {
+    padding-bottom: 84px;
+  }
+}
+
+@media (max-width: 640px) {
+  .webapp-brand-title {
+    font-size: 21px;
+  }
+}
+
+/* Live On-Map Lakbay Tweet Companion */
+.map-tweet-wrap {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 550;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: min(360px, calc(100% - 36px));
+  pointer-events: none;
+  transition: bottom 200ms cubic-bezier(0.2, 0, 0.1, 1);
+}
+
+.map-tweet-wrap[data-raised='true'] {
+  bottom: 94px;
+}
+
+.map-tweet-mascot-btn {
+  pointer-events: auto;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.14));
+  transition: transform 180ms cubic-bezier(0.2, 0, 0.1, 1);
+}
+
+.map-tweet-mascot-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+
+.map-tweet-bubble {
+  pointer-events: auto;
+  background: rgb(255 255 255 / 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid #d4d4d4;
+  border-radius: 16px 16px 16px 6px;
+  padding: 10px 12px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.map-tweet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.map-tweet-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+}
+
+.map-tweet-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 999px;
+  background: #168052;
+}
+
+.map-tweet-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-tweet-guide {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  color: #111111;
+  cursor: pointer;
+}
+
+.map-tweet-guide:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.map-tweet-close {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1px solid #e2e2e2;
+  background: #fafafa;
+  color: #6b6b6b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.map-tweet-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: #111111;
+  font-weight: 500;
+}
+
+.map-tweet-collapsed {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  border: 1px solid #d4d4d4;
+  background: rgb(255 255 255 / 0.96);
+  backdrop-filter: blur(10px);
+  color: #111111;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 0.12);
+}
+
+@media (max-width: 760px) {
+  .map-tweet-wrap {
+    left: 12px;
+    bottom: 120px;
+    max-width: min(320px, calc(100% - 24px));
+  }
+  .map-tweet-wrap[data-raised='true'] {
+    bottom: 192px;
+  }
+  .map-tweet-mascot-btn svg {
+    width: 48px;
+    height: 48px;
+  }
+  .map-tweet-bubble {
+    padding: 8px 10px;
+  }
+  .map-tweet-text {
+    font-size: 12px;
+  }
+}
