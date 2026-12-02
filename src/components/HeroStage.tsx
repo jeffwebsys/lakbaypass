@@ -6,7 +6,6 @@ import { ChevronRight, Coffee } from 'lucide-react';
 import { EXPRESSWAYS } from '@/lib/toll/expressways';
 import { BUY_ME_A_COFFEE_URL } from '@/lib/siteConfig';
 import { LakbayMascot } from './LakbayMascot';
-import { HeroOnboardingLauncher } from './HeroOnboardingLauncher';
 
 const HERO_MASCOT_TIPS = [
   'Mixed NLEX–TPLEX? Load both Easytrip & Autosweep!',
@@ -47,7 +46,7 @@ export function HeroStage() {
             <span key={hopCount} className={hopCount > 0 ? 'mascot-hop-wrap' : ''}>
               <LakbayMascot
                 pose={mascotAwake ? 'awake' : 'coasting'}
-                size={124}
+                size={140}
                 label="Lakbay Bot mascot"
               />
             </span>
@@ -100,8 +99,6 @@ export function HeroStage() {
           <span>iOS &amp; Android coming soon</span>
         </div>
       </div>
-
-      <HeroOnboardingLauncher />
     </section>
   );
 }
