@@ -125,7 +125,7 @@ export function TollBoardsView({ onSelectRouteOnMap }: TollBoardsViewProps) {
           gap: '12px',
         }}
       >
-        <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 600, color: '#111111' }}>
+        <label style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 600, color: '#111111', maxWidth: '100%' }}>
           Origin Plaza:
           <select
             value={originId}
@@ -138,6 +138,7 @@ export function TollBoardsView({ onSelectRouteOnMap }: TollBoardsViewProps) {
               fontSize: '13px',
               background: '#FFFFFF',
               color: '#111111',
+              maxWidth: '100%',
             }}
           >
             {exp.gates.map((g) => (
@@ -158,7 +159,9 @@ export function TollBoardsView({ onSelectRouteOnMap }: TollBoardsViewProps) {
             padding: '0 10px',
             height: '36px',
             background: '#FFFFFF',
-            minWidth: '220px',
+            flex: '1 1 200px',
+            minWidth: 0,
+            maxWidth: '100%',
           }}
         >
           <Search size={14} color="#6B6B6B" />
@@ -189,15 +192,15 @@ export function TollBoardsView({ onSelectRouteOnMap }: TollBoardsViewProps) {
           overflowX: 'auto',
         }}
       >
-        <table className="tabular" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13.5px' }}>
+        <table className="tabular boards-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13.5px' }}>
           <thead>
             <tr style={{ background: '#F2F2F2', color: '#2E2E2E', textAlign: 'left' }}>
               <th style={{ padding: '12px 16px', fontWeight: 600 }}>Exit Toll Plaza</th>
-              <th style={{ padding: '12px 12px', fontWeight: 600, textAlign: 'right' }}>KM</th>
-              <th style={{ padding: '12px 12px', fontWeight: 600, textAlign: 'right' }}>Class 1</th>
-              <th style={{ padding: '12px 12px', fontWeight: 600, textAlign: 'right' }}>Class 2</th>
-              <th style={{ padding: '12px 12px', fontWeight: 600, textAlign: 'right' }}>Class 3</th>
-              <th style={{ padding: '12px 16px', fontWeight: 600, textAlign: 'right' }}>Map</th>
+              <th className="boards-col-km boards-num" style={{ padding: '12px 12px', fontWeight: 600, textAlign: 'right' }}>KM</th>
+              <th className="boards-num" style={{ padding: '12px 12px', fontWeight: 600, textAlign: 'right' }}>Class 1</th>
+              <th className="boards-num" style={{ padding: '12px 12px', fontWeight: 600, textAlign: 'right' }}>Class 2</th>
+              <th className="boards-num" style={{ padding: '12px 12px', fontWeight: 600, textAlign: 'right' }}>Class 3</th>
+              <th className="boards-action" style={{ padding: '12px 16px', fontWeight: 600, textAlign: 'right' }}>Map</th>
             </tr>
           </thead>
           <tbody>
@@ -206,21 +209,22 @@ export function TollBoardsView({ onSelectRouteOnMap }: TollBoardsViewProps) {
                 <td style={{ padding: '11px 16px', fontWeight: 600, color: '#111111' }}>
                   {row.exitGateName}
                 </td>
-                <td style={{ padding: '11px 12px', textAlign: 'right', color: '#6B6B6B' }}>
+                <td className="boards-col-km boards-num" style={{ padding: '11px 12px', textAlign: 'right', color: '#6B6B6B' }}>
                   {row.kmMarker}
                 </td>
-                <td style={{ padding: '11px 12px', textAlign: 'right', fontWeight: 700, color: '#111111' }}>
+                <td className="boards-num" style={{ padding: '11px 12px', textAlign: 'right', fontWeight: 700, color: '#111111' }}>
                   ₱{row.fares[0].toLocaleString()}
                 </td>
-                <td style={{ padding: '11px 12px', textAlign: 'right', color: '#2E2E2E' }}>
+                <td className="boards-num" style={{ padding: '11px 12px', textAlign: 'right', color: '#2E2E2E' }}>
                   ₱{row.fares[1].toLocaleString()}
                 </td>
-                <td style={{ padding: '11px 12px', textAlign: 'right', color: '#2E2E2E' }}>
+                <td className="boards-num" style={{ padding: '11px 12px', textAlign: 'right', color: '#2E2E2E' }}>
                   ₱{row.fares[2].toLocaleString()}
                 </td>
-                <td style={{ padding: '11px 16px', textAlign: 'right' }}>
+                <td className="boards-action" style={{ padding: '11px 16px', textAlign: 'right' }}>
                   <button
                     type="button"
+                    className="boards-route-btn"
                     onClick={() => onSelectRouteOnMap(originId, row.exitGateId)}
                     style={{
                       border: '1px solid #B8B8B8',

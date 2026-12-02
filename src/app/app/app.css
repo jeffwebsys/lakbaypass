@@ -436,7 +436,7 @@
 
   .map-rail {
     height: 100%;
-    padding: 14px 16px 76px;
+    padding: 14px 16px 124px;
   }
 
   .map-canvas-wrap {
@@ -663,7 +663,7 @@
   box-shadow: 0 8px 22px rgb(0 0 0 / 0.12);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .map-tweet-wrap {
     left: 12px;
     bottom: 120px;
@@ -672,6 +672,9 @@
   .map-tweet-wrap[data-raised='true'] {
     bottom: 192px;
   }
+}
+
+@media (max-width: 760px) {
   .map-tweet-mascot-btn svg {
     width: 48px;
     height: 48px;
@@ -681,5 +684,36 @@
   }
   .map-tweet-text {
     font-size: 12px;
+  }
+}
+
+/* Responsive Toll Boards Table */
+.boards-num,
+.boards-action {
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .boards-col-km {
+    display: none;
+  }
+  .boards-table {
+    font-size: 12px !important;
+  }
+  .boards-table th,
+  .boards-table td {
+    padding: 9px 6px !important;
+  }
+  .boards-table th:first-child,
+  .boards-table td:first-child {
+    padding-left: 10px !important;
+  }
+  .boards-table th:last-child,
+  .boards-table td:last-child {
+    padding-right: 10px !important;
+  }
+  .boards-route-btn {
+    padding: 4px 7px !important;
+    font-size: 11px !important;
   }
 }

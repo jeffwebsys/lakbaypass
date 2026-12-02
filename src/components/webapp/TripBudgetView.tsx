@@ -78,13 +78,13 @@ export function TripBudgetView({
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
           gap: '18px',
           alignItems: 'start',
         }}
       >
       {/* Left Column: Hero Budget Card + Ambagan Split */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', minWidth: 0 }}>
         <div
           style={{
             background: '#FFFFFF',
@@ -297,7 +297,7 @@ export function TripBudgetView({
       </div>
 
       {/* Right Column: Fuel & Efficiency + Optional Manual Override */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', minWidth: 0 }}>
         <div
           style={{
             background: '#FFFFFF',
@@ -346,8 +346,8 @@ export function TripBudgetView({
             })}
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-            <label style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '12px', fontWeight: 600, color: '#2E2E2E' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '10px' }}>
+            <label style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '12px', fontWeight: 600, color: '#2E2E2E', minWidth: 0 }}>
               Fuel Price (₱/L)
               <input
                 type="number"
@@ -361,6 +361,9 @@ export function TripBudgetView({
                   })
                 }
                 style={{
+                  width: '100%',
+                  minWidth: 0,
+                  boxSizing: 'border-box',
                   border: '1px solid #B8B8B8',
                   borderRadius: '10px',
                   padding: '8px 10px',
@@ -372,7 +375,7 @@ export function TripBudgetView({
               />
             </label>
 
-            <label style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '12px', fontWeight: 600, color: '#2E2E2E' }}>
+            <label style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '12px', fontWeight: 600, color: '#2E2E2E', minWidth: 0 }}>
               Efficiency (km/L)
               <input
                 type="number"
@@ -386,6 +389,9 @@ export function TripBudgetView({
                   })
                 }
                 style={{
+                  width: '100%',
+                  minWidth: 0,
+                  boxSizing: 'border-box',
                   border: '1px solid #B8B8B8',
                   borderRadius: '10px',
                   padding: '8px 10px',
@@ -469,8 +475,8 @@ export function TripBudgetView({
             )}
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-            <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11.5px', fontWeight: 600, color: '#6B6B6B' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '10px' }}>
+            <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11.5px', fontWeight: 600, color: '#6B6B6B', minWidth: 0 }}>
               One-Way Toll (₱)
               <input
                 type="number"
@@ -478,6 +484,9 @@ export function TripBudgetView({
                 value={manualToll}
                 onChange={(e) => setManualToll(e.target.value)}
                 style={{
+                  width: '100%',
+                  minWidth: 0,
+                  boxSizing: 'border-box',
                   border: '1px solid #B8B8B8',
                   borderRadius: '9px',
                   padding: '7px 10px',
@@ -488,7 +497,7 @@ export function TripBudgetView({
                 }}
               />
             </label>
-            <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11.5px', fontWeight: 600, color: '#6B6B6B' }}>
+            <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11.5px', fontWeight: 600, color: '#6B6B6B', minWidth: 0 }}>
               Distance (km)
               <input
                 type="number"
@@ -496,6 +505,9 @@ export function TripBudgetView({
                 value={manualDist}
                 onChange={(e) => setManualDist(e.target.value)}
                 style={{
+                  width: '100%',
+                  minWidth: 0,
+                  boxSizing: 'border-box',
                   border: '1px solid #B8B8B8',
                   borderRadius: '9px',
                   padding: '7px 10px',
