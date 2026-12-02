@@ -2135,3 +2135,242 @@ body {
     height: 21px;
   }
 }
+
+/* Clean Instant Route Launcher (Option A Hero) */
+.hero-launcher-wrap {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.hero-launcher-card {
+  max-width: 820px;
+  margin-inline: auto;
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+  padding: clamp(16px, 2.5vw, 24px);
+  box-shadow: 0 18px 46px rgb(0 0 0 / 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-launcher-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-launcher-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.hero-launcher-kicker {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.hero-launcher-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+.hero-launcher-classes {
+  display: inline-flex;
+  background: var(--paper-2);
+  padding: 3px;
+  border-radius: 999px;
+  gap: 2px;
+}
+
+.hero-launcher-class-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  background: transparent;
+  color: var(--muted);
+  transition: background-color 160ms var(--settle), color 160ms var(--settle);
+}
+
+.hero-launcher-class-btn[aria-pressed='true'] {
+  background: var(--black);
+  color: var(--on-black);
+}
+
+.hero-launcher-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.hero-launcher-preset-btn {
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  background: var(--paper);
+  color: var(--ink-2);
+  transition: border-color 160ms var(--settle), background-color 160ms var(--settle), color 160ms var(--settle);
+}
+
+.hero-launcher-preset-btn:hover {
+  border-color: var(--ink);
+}
+
+.hero-launcher-preset-btn[aria-pressed='true'] {
+  background: var(--black);
+  border-color: var(--black);
+  color: var(--on-black);
+}
+
+.hero-launcher-result {
+  background: var(--black);
+  color: var(--on-black);
+  border-radius: 18px;
+  padding: clamp(16px, 2.4vw, 22px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 22px;
+}
+
+.hero-launcher-fare-col {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.hero-launcher-route-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--on-black-muted);
+}
+
+.hero-launcher-price {
+  margin-top: 4px;
+  font-size: clamp(28px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #ffffff;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.hero-launcher-price span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--on-black-muted);
+  letter-spacing: 0;
+}
+
+.hero-launcher-bar {
+  margin-top: 12px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+  overflow: hidden;
+  display: flex;
+}
+
+.hero-launcher-bar > div {
+  transition: width 260ms var(--settle);
+}
+
+.hero-launcher-rfids {
+  margin-top: 9px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 12px;
+  color: var(--on-black);
+}
+
+.hero-launcher-rfids span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-launcher-rfids i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.hero-launcher-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0a0a0a;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 12px 18px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 180ms var(--settle), background-color 180ms var(--settle);
+}
+
+.hero-launcher-cta:hover {
+  background: #f2f2f2;
+  transform: translateY(-1px);
+}
+
+.hero-launcher-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+  padding-top: 2px;
+}
+
+.hero-launcher-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hero-launcher-links a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--rule-strong);
+}
+
+.hero-launcher-links a:hover {
+  text-decoration-color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .hero-launcher-cta {
+    width: 100%;
+  }
+}
