@@ -419,6 +419,12 @@ body {
   flex-shrink: 0;
 }
 
+.hero-title-stage {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
 .hero-title {
   margin: 0;
   font-size: clamp(38px, 5.4vw, 76px);
@@ -427,6 +433,23 @@ body {
   letter-spacing: -0.025em;
   text-wrap: balance;
   color: var(--ink);
+  transition: opacity 140ms var(--settle);
+}
+
+.hero-word {
+  display: inline-block;
+}
+
+.hero-title-webgl-active {
+  opacity: 0;
+  transition: none;
+  user-select: none;
+}
+
+.hero-title-3d-canvas {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .hero-sub {
